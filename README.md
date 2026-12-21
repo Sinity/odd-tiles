@@ -2,6 +2,8 @@
 
 [Statement](Challenge.lean) · [Lean proof and examples](Solution.lean) · [Verification](#verification) · [Provenance](formalization.yaml)
 
+[Hexagon preprint](https://hexagonmath.org/2612.05367) · [Diderot](https://projectdiderot.com/papers/70200a67-2085-4490-8d15-f986774c62f6)
+
 How few tiles of odd side can occur when a square is tiled by smaller squares of **distinct positive integer sides**? First divide all lengths by their greatest common divisor. Otherwise scaling by two could remove every odd tile.
 
 | Reduced board | Minimum number of odd tiles | A board attaining it |
@@ -62,7 +64,7 @@ The [Challenge](Challenge.lean) gives the geometric definition and the three sta
 
 A tiling is indexed by its distinct sizes and has integer coordinates. Lean verifies containment, positive sides, disjoint interiors and equality of total area. The proof derives coverage of every cell. The geometric reduction to integer coordinates above is informal.
 
-The problem arose while investigating [MathOverflow 332294](https://mathoverflow.net/questions/332294), whose exact partition question remains separate.
+The problem arose while investigating [MathOverflow 332294](https://mathoverflow.net/questions/332294), a different problem about partitioning consecutive square sizes among several rectangles. See the [separate proof and paper](https://github.com/Sinity/open-math-agents/tree/cb64aa61b56fb16a8f92bb8c6a5e4f52caa3c1d4/supplements/mo-332294).
 
 [Michał Basiura](https://orcid.org/0009-0005-4767-9414) directed this investigation, supplied the computing environment and maintains the formalization. OpenAI Codex agents (GPT-6.3 Astra) developed the proof, formalized it, checked prior work and wrote the exposition. No human mathematical review is claimed. See the [process record](formalization.yaml).
 
