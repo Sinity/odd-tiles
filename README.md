@@ -66,6 +66,6 @@ A tiling is indexed by its distinct sizes and has integer coordinates. Lean veri
 
 The problem arose while investigating [MathOverflow 332294](https://mathoverflow.net/questions/332294), a different problem about partitioning consecutive square sizes among several rectangles. See the [separate proof and paper](https://github.com/Sinity/open-math-agents/tree/cb64aa61b56fb16a8f92bb8c6a5e4f52caa3c1d4/supplements/mo-332294).
 
-[Michał Basiura](https://orcid.org/0009-0005-4767-9414) directed this investigation, supplied the computing environment and maintains the formalization. OpenAI Codex agents (GPT-6.3 Astra) developed the proof, formalized it, checked prior work and wrote the exposition. No human mathematical review is claimed. See the [process record](formalization.yaml).
+Sinity directed this investigation, supplied the computing environment and maintains the formalization. OpenAI Codex agents (GPT-6.3 Astra) developed the proof, formalized it, checked prior work and wrote the exposition. No human mathematical review is claimed. See the [process record](formalization.yaml).
 
 This repository is licensed under [Apache 2.0](LICENSE). References and dependencies retain their own licences.

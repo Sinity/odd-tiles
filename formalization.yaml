@@ -8,8 +8,8 @@ project:
     are odd if the board side is even, and at least nine if it is odd.
     Both bounds are attained. The proof uses alternating signs on rows,
     columns and the entire board, together with an area congruence.
-  authors: ["Michał Basiura"]
-  responsible_maintainers: ["Michał Basiura"]
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
 classification:
   arxiv: ["math.CO", "math.MG"]
@@ -60,7 +60,7 @@ automation:
       prompting_notes: "Investigate square tilings, check prior work and supply a complete Lean proof."
   spend_usd: "Subscription usage, cost not separately measured."
   notes: >-
-    Michał Basiura initiated and directed the investigation, supplied the
+    Sinity initiated and directed the investigation, supplied the
     computing environment and requested verification and publication.
     AI agents developed the mathematical argument, code and exposition.
 fidelity:
