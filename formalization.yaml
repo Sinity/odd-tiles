@@ -67,8 +67,9 @@ fidelity:
   divergences: >-
     The catalogue observations are stated as sharp universal bounds.
     We work on the integer grid, indexing tiles by distinct side lengths.
-    The passage from a geometric dissection with integer sides to integer
-    coordinates is explained in the README and is not formalized.
+    The passage from real sides and coordinates to integers is not part of
+    this project. It is proved in https://github.com/Sinity/tile-gcd at commit
+    ce44d8968e59d1157bfce3cf8a01b54d2b534754, as TileGcd.exists_rect.
 review:
   status: agent-reviewed
   reviewers: ["OpenAI Codex agents"]

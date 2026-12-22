@@ -87,7 +87,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\color{jade}\smallcapline{SINITY}}
 \fancyhead[R]{\masthead{\@short}}
-\fancyfoot[L]{\masthead{\@flinks\slashsep\@pdate}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
 \fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
 \renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
@@ -125,6 +125,14 @@
 \renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
 % --- captions, notes, lists
 \newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
 \newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
   \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
 \newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
@@ -144,9 +152,20 @@
   \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
   \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
   \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
 \makeatother
 \hypersetup{pdftitle={Odd tiles in a perfect squared square},pdfsubject={Sharp parity bounds for integer dissections},pdfkeywords={perfect squared squares, parity, dissection, Lean 4}}
-\field{TILINGS}\version{}\paperdate{21 December 2026}
+\field{TILINGS}\version{Version 2}\paperdate{22 December 2026}
 \shorttitle{Odd tiles in a perfect squared square}
 \footlinks{\href{\proofurl}{Lean proof}\slashsep\href{\paperurl}{Verification instructions}}
 % The commit registered with the paper.
@@ -157,10 +176,10 @@
 \newcommand{\examples}{https://mathworld.wolfram.com/PerfectSquareDissection.html}
 \begin{document}
 \papertitle{Odd tiles in a perfect\\squared square}{Directed by Sinity. Mathematical proof, Lean code and text by AI systems. No human mathematical review.}
-A \emph{perfect squared square} is a square dissected into smaller squares
-of pairwise distinct positive integer sides. We require parallel edges and
-at least two tiles. Divide all lengths by the greatest common divisor of
-the tile sides. In this reduced dissection, how many tiles must have odd side?
+A \emph{perfect squared square} is a square dissected into at least two smaller squares
+of different integer sides, with parallel edges. How many of the tiles must have odd side? None, if we may double all lengths. So first divide
+all lengths by the greatest common divisor of the tile sides; the dissection is then called \emph{reduced}. Integer sides are no
+restriction: a dissection with different real sides becomes one with integer sides after scaling (Section~4).
 
 \thmbox{THEOREM}{\large\color{ink}Every reduced perfect squared square has at least
 \textbf{\textcolor{jade}{eight}} odd tiles if its side is even and at least
@@ -184,13 +203,13 @@ the tile sides. In this reduced dissection, how many tiles must have odd side?
 \filldraw[fill=paper,draw=white,line width=.5pt] (46,60) rectangle ++(14,14);
 \node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{9.3}{13}\selectfont] at (53,67) {14};
 \filldraw[fill=jade,draw=white,line width=.5pt] (60,73) rectangle ++(7,7);
-\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{4.7}{13}\selectfont] at (63.5,76.5) {7};
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (63.5,76.5) {7};
 \filldraw[fill=paper,draw=white,line width=.5pt] (67,73) rectangle ++(16,16);
 \node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{10.7}{13}\selectfont] at (75,81) {16};
 \filldraw[fill=paper,draw=white,line width=.5pt] (46,74) rectangle ++(8,8);
-\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{5.3}{13}\selectfont] at (50,78) {8};
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (50,78) {8};
 \filldraw[fill=paper,draw=white,line width=.5pt] (54,74) rectangle ++(6,6);
-\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{4.0}{13}\selectfont] at (57,77) {6};
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (57,77) {6};
 \filldraw[fill=paper,draw=white,line width=.5pt] (83,77) rectangle ++(12,12);
 \node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{8.0}{13}\selectfont] at (89,83) {12};
 \filldraw[fill=jade,draw=white,line width=.5pt] (95,77) rectangle ++(15,15);
@@ -246,7 +265,7 @@ the tile sides. In this reduced dissection, how many tiles must have odd side?
 \filldraw[fill=paper,draw=white,line width=.5pt] (119,97) rectangle ++(20,20);
 \node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{10.6}{13}\selectfont] at (129,107) {20};
 \filldraw[fill=lacquer,draw=white,line width=.5pt] (26,99) rectangle ++(7,7);
-\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{3.7}{13}\selectfont] at (29.5,102.5) {7};
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (29.5,102.5) {7};
 \filldraw[fill=paper,draw=white,line width=.5pt] (33,99) rectangle ++(12,12);
 \node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.3}{13}\selectfont] at (39,105) {12};
 \filldraw[fill=lacquer,draw=white,line width=.5pt] (0,106) rectangle ++(33,33);
@@ -254,7 +273,7 @@ the tile sides. In this reduced dissection, how many tiles must have odd side?
 \filldraw[fill=paper,draw=white,line width=.5pt] (61,107) rectangle ++(32,32);
 \node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (77,123) {32};
 \filldraw[fill=paper,draw=white,line width=.5pt] (93,107) rectangle ++(8,8);
-\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{4.2}{13}\selectfont] at (97,111) {8};
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (97,111) {8};
 \filldraw[fill=paper,draw=white,line width=.5pt] (33,111) rectangle ++(28,28);
 \node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (47,125) {28};
 \filldraw[fill=paper,draw=white,line width=.5pt] (93,115) rectangle ++(24,24);
@@ -340,7 +359,7 @@ of four, there must be at least eight.\pmark
 \begin{minipage}[c]{.68\linewidth}
 {\small\bd{Figure 2.}\enspace Four witnesses. In the side-110 example, the largest odd tile has side~27.
 Its leftmost and rightmost columns meet the tiles of sides~21 and~15.
-Its bottom and top rows meet those of sides~23 and~7.
+Its bottom and top rows meet those of sides~23 and~7 (Lean: \lean{four_witnesses}).
 Only these five tiles are shown. The lines continue the two strips
 through the omitted tiles.\par}
 \end{minipage}\par\vspace{6pt}
@@ -378,7 +397,24 @@ the rows give the same conclusion.
 Both negative tiles now have side exactly $b$, contradicting distinctness.
 This proves the odd-board bound.\pmark
 
-\subsection*{Sharpness and verification}
+\parttitle{4}{Real sides}
+\stmt{COMMENSURABILITY}Let a rectangle with real sides $W,H$ be dissected into at least two squares with different real sides. Then
+all sides are rational multiples of $W$, and after scaling the board and the tiles have integer sides and integer corners.\upr
+
+\pf Let the tiles have sides $s_i$, and suppose that some $s_j$ is not a rational multiple of $W$. Then there is a
+$\mathbb Q$-linear map $f$ to $\mathbb Q$, on the rational span of the finitely many coordinates, with $f(W)=0$ and $f(s_j)\ne0$. Extend all edges of the tiles to lines across the rectangle, which cuts
+everything into small rectangles, and give an $a\times b$ rectangle the value $f(a)f(b)$. Since $f$ is additive, the values of the small rectangles add up to the value of each tile and of the whole rectangle. So
+\[
+\sum_i f(s_i)^2=f(W)f(H)=0,
+\]
+against $f(s_j)\ne0$. Hence $s_i=r_iW$ with rational $r_i$, and $H=W\sum_i r_i^2$ by comparing areas. Scale to make $W$, $H$ and all sides integers. The corners are then
+integers by Section~1.\pmark
+
+The rationality of $W/H$ is a theorem of Dehn \cite{3}, and the area function $f(a)f(b)$ is that of Hadwiger and Pokrovskii, as presented in \cite{4}. Our paper on the tile gcd \cite{5} gives a second proof, which moves the tiles, and
+which is the one checked in Lean.
+
+\parttitle{5}{Sharpness and verification}
+
 Both dissections in Figure~1 have gcd one. Their odd sizes are
 \par\vspace{3pt}
 \begingroup\renewcommand{\arraystretch}{1.24}
@@ -390,8 +426,17 @@ Both dissections in Figure~1 have gcd one. Their odd sizes are
 The \href{\base/Challenge.lean}{formal statement}
 and \href{\proofurl}{proof} give the lower bound and verify the two examples
 on the integer grid, including containment, disjointness and area.
-The passage to grid coordinates in Section~1 is informal. All three statements
+All three statements
 passed Comparator with Lean~4.37.1, con-ron and Nanoda.
+The step from real to integer coordinates in Section~4 and the claims of Figure~2 are proved in a second Lean project, on the
+\href{https://github.com/Sinity/tile-gcd/tree/ce44d8968e59d1157bfce3cf8a01b54d2b534754}{tile gcd}, as \lean{TileGcd.exists_rect} and \lean{TileGcd.Witness.four_witnesses}. They were not part of the Comparator run for the three statements above.
+
+\begin{leantable}
+\lean{SquareParity.lowerBound} & lower bounds\\
+\lean{SquareParity.example110}, \lean{SquareParity.example139} & Figure~1, sharpness\\
+\lean{TileGcd.exists_rect} & Section 4\\
+\lean{TileGcd.Witness.four_witnesses} & Figure 2\\
+\end{leantable}
 
 \references
 \bibentry{1}{E.\,W.~Weisstein, \href{\examples}{\emph{Perfect square dissection}}, MathWorld.
@@ -399,8 +444,11 @@ First side-110 code.}
 \bibentry{2}{S.~E.~Anderson, \href{\catalogue}{\emph{`Special' perfect squared squares}}, squaring.net.
 See the section ``Element parity counts in PSSs'' and the side-139 code beginning
 $80,59,21,38$.}
+\bibentry{3}{M.~Dehn, \href{https://doi.org/10.1007/BF01444289}{\emph{\"Uber Zerlegung von Rechtecken in Rechtecke}}, Math.\ Ann. \textbf{57} (1903), 314--332.}
+\bibentry{4}{C.~Freiling and D.~Rinne, \href{https://intlpress.com/site/pub/files/_fulltext/journals/mrl/1994/0001/0005/MRL-1994-0001-0005-a003.pdf}{\emph{Tiling a square with similar rectangles}}, Math.\ Res.\ Lett. \textbf{1} (1994), 547--558, Section~3.}
+\bibentry{5}{Sinity, \href{https://hexagonmath.org/2612.05700}{\emph{The tile gcd of perfect squared rectangles under deletion}}, Hexagon 2612.05700, version~5, Theorem~2.2.}
 \provenance{Sinity directed the project and maintains the
 \href{\paperurl}{formalization}. OpenAI Codex (GPT-6.3 Astra)
-developed the argument, proof code and exposition. No human mathematical
+developed the argument, proof code and exposition of Sections 1 to~3. Anthropic Claude (Opus~5.6) added Section~4 and its Lean proof. No human mathematical
 review or claim of priority is implied.}
 \end{document}
