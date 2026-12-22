@@ -2,7 +2,7 @@
 
 [Statement](Challenge.lean) · [Lean proof and examples](Solution.lean) · [Verification](#verification) · [Provenance](formalization.yaml)
 
-[Hexagon preprint](https://hexagonmath.org/2612.05367) · [Diderot](https://projectdiderot.com/papers/70200a67-2085-4490-8d15-f986774c62f6)
+[Hexagon preprint](https://hexagonmath.org/2612.05367) · [Diderot](https://projectdiderot.com/papers/70200a67-2085-4490-8d15-f986774c62f6) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&version=1)
 
 How few tiles of odd side can occur when a square is tiled by smaller squares of **distinct positive integer sides**? First divide all lengths by their greatest common divisor. Otherwise scaling by two could remove every odd tile.
 
