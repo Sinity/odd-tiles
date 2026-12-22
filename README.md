@@ -17,7 +17,7 @@ These bounds hold for every nontrivial axis-parallel dissection, whether simple 
 
 The [parity section of Stuart Anderson’s catalogue](https://www.squaring.net/sq/ss/s-pss.html#minimum-number-of-even-elements-in-a-PSS) reports the observed minima and discusses Joe DeVincentis’s area congruence. The examples were already known. We give an elementary proof of the general lower bounds and a Lean verification of sharpness. We have not found an earlier proof of the two minima, and priority remains uncertain.
 
-Published at [Hexagon 2612.05367](https://hexagonmath.org/2612.05367) · [Diderot](https://projectdiderot.com/papers/70200a67-2085-4490-8d15-f986774c62f6) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&version=1). New in version 2: a proof that squared rectangles with real sides reduce to integer sides, a figure for the main step, and Lean proofs of both.
+Published at [Hexagon 2612.05367](https://hexagonmath.org/2612.05367) · [Diderot](https://projectdiderot.com/papers/0eab08fe-ddab-454c-84c7-c8768328f042) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&version=1). New in version 2: a proof that squared rectangles with real sides reduce to integer sides, a figure for the main step, and Lean proofs of both.
 
 ## Checking it
 
