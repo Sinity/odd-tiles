@@ -48,9 +48,18 @@ Give the cells of a unit column alternating signs. An even tile contributes zero
 * [A. J. W. Duijvestijn’s side-110 dissection](https://mathworld.wolfram.com/PerfectSquareDissection.html) has odd sizes 3, 7, 13, 15, 17, 21, 23 and 27.
 * [The side-139 dissection](https://www.squaring.net/sq/ss/s-pss.html) whose tablecode starts with 80, 59, 21, 38 has odd sizes 1, 7, 13, 15, 19, 21, 27, 33 and 59.
 
+## Related projects
+
+- [One square of each size](https://github.com/Sinity/one-square-of-each-size): one square of each side 1, 2, 3, … tiles a quarter-plane and a half-plane.
+- [More tilings by different squares](https://github.com/Sinity/more-square-tilings): unbounded regions, prescribed multiplicities, surfaces, and the squares 1, …, *n* in a small square.
+- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in a tiling of the plane by different squares, the squares 1, …, *n* cannot be connected for every *n* ≤ 25.
+- [Every triangle twice](https://github.com/Sinity/triangle-tilings): the plane tiled by equilateral triangles of sides 1, 2, 3, …, each side exactly twice.
+- [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares): for every large *n* the squares 1, …, *n* can be split into at least two groups, each of at least two squares that tile a rectangle.
+- [The tile gcd of perfect squared squares](https://github.com/Sinity/tile-gcd): deleting up to seven tiles never changes the gcd of the sides.
+
 ## Sources and contributions
 
-The problem arose while investigating [MathOverflow 332294](https://mathoverflow.net/questions/332294), a different problem about partitioning consecutive square sizes among several rectangles. See the [separate proof and paper](https://github.com/Sinity/open-math-agents/tree/cb64aa61b56fb16a8f92bb8c6a5e4f52caa3c1d4/supplements/mo-332294).
+The problem arose while investigating [MathOverflow 332294](https://mathoverflow.net/questions/332294), a different problem about partitioning consecutive square sizes among several rectangles. See the [separate proof and paper](https://github.com/Sinity/consecutive-squares).
 
 Sinity directed this investigation, supplied the computing environment and maintains the formalization. OpenAI Codex agents (GPT-6.3 Astra) developed the proof, formalized it, checked prior work and wrote the exposition. For version 2 of the paper, Anthropic Claude agents (Opus 5.6) added the section on real sides, the figure and their Lean proofs. No human mathematical review is claimed. See the [process record](formalization.yaml).
 
