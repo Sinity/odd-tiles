@@ -1,6 +1,8 @@
 # Odd tiles in a perfect squared square
 
-[Paper, version 2 (PDF)](paper/odd-tiles.pdf) · [Statement](Challenge.lean) · [Lean proof and examples](Solution.lean) · [Checking it](#checking-it) · [Provenance](formalization.yaml)
+**The paper is now part of [Odd tiles and the gcd of a perfect squared square](https://hexagonmath.org/2612.05700)** ([Diderot](https://projectdiderot.com/papers/0e38c5e4-4469-4ef5-ac6c-c1a34dea7b72), [repository](https://github.com/Sinity/tile-gcd)). Version 3 here is the last one; the Lean proofs stay.
+
+[Paper, version 3 (PDF)](paper/odd-tiles.pdf) · [Statement](Challenge.lean) · [Lean proof and examples](Solution.lean) · [Checking it](#checking-it) · [Provenance](formalization.yaml)
 
 Tile a square with at least two smaller squares of distinct integer sides, and divide all lengths by their greatest common divisor. **Then at least eight tiles have odd side, and at least nine if the side of the large square is odd.** Both bounds are attained, and both are checked in Lean.
 
@@ -17,7 +19,7 @@ These bounds hold for every nontrivial axis-parallel dissection, whether simple 
 
 The [parity section of Stuart Anderson’s catalogue](https://www.squaring.net/sq/ss/s-pss.html#minimum-number-of-even-elements-in-a-PSS) reports the observed minima and discusses Joe DeVincentis’s area congruence. The examples were already known. We give an elementary proof of the general lower bounds and a Lean verification of sharpness. We have not found an earlier proof of the two minima, and priority remains uncertain.
 
-Published at [Hexagon 2612.05367](https://hexagonmath.org/2612.05367) · [Diderot](https://projectdiderot.com/papers/0eab08fe-ddab-454c-84c7-c8768328f042) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&version=1). New in version 2: a proof that squared rectangles with real sides reduce to integer sides, a figure for the main step, and Lean proofs of both.
+Published at [Hexagon 2612.05367](https://hexagonmath.org/2612.05367) · [Diderot](https://projectdiderot.com/papers/7e559916-0a75-49a2-84ad-21b920ad66b1) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&version=1). New in version 3: a note on the first page that points to the paper which contains this one; the text is unchanged. New in version 2: a proof that squared rectangles with real sides reduce to integer sides, a figure for the main step, and Lean proofs of both.
 
 ## Checking it
 
