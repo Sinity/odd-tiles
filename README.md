@@ -1,5 +1,7 @@
 # Odd tiles in a perfect squared square
 
+**This repository has moved to [tilings](https://github.com/Sinity/tilings), folder [`papers/earlier/odd-tiles`](https://github.com/Sinity/tilings/tree/main/papers/earlier/odd-tiles), with its history.** New versions of the paper and of the Lean proofs appear only there. This repository stays readable but is no longer maintained.
+
 **The paper is now part of [Odd tiles and the gcd of a perfect squared square](https://hexagonmath.org/2612.05700)** ([Diderot](https://projectdiderot.com/papers/0e38c5e4-4469-4ef5-ac6c-c1a34dea7b72), [repository](https://github.com/Sinity/tile-gcd)). Version 3 here is the last one; the Lean proofs stay.
 
 [Paper, version 3 (PDF)](paper/odd-tiles.pdf) · [Statement](Challenge.lean) · [Lean proof and examples](Solution.lean) · [Checking it](#checking-it) · [Provenance](formalization.yaml)
@@ -54,7 +56,7 @@ Give the cells of a unit column alternating signs. An even tile contributes zero
 
 - [One square of each size](https://github.com/Sinity/one-square-of-each-size): one square of each side 1, 2, 3, … tiles a quarter-plane and a half-plane.
 - [More tilings by different squares](https://github.com/Sinity/more-square-tilings): unbounded regions, prescribed multiplicities, surfaces, and the squares 1, …, *n* in a small square.
-- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once.
+- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 19 at once; for all *n* ≤ 18 there is one.
 - [Every triangle twice](https://github.com/Sinity/triangle-tilings): the plane tiled by equilateral triangles of sides 1, 2, 3, …, each side exactly twice.
 - [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares): for every large *n* the squares 1, …, *n* can be split into at least two groups, each of at least two squares that tile a rectangle.
 - [The tile gcd of perfect squared squares](https://github.com/Sinity/tile-gcd): deleting up to seven tiles never changes the gcd of the sides.
